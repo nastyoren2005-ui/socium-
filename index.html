@@ -3028,5 +3028,599 @@ function deleteMaterial(index) {
 
 </script>
 
+<!-- РЕГИСТРАЦИЯ И ВХОД -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+#auth-window {
+    background: #fffde8;
+    border: none;
+    border-radius: 28px;
+    width: min(460px, 94%);
+    padding: 35px;
+    margin: auto;
+    color: #20395b;
+    font-family: 'Manrope', sans-serif;
+}
+
+#auth-window::backdrop {
+    background: rgba(20, 50, 100, 0.55);
+    backdrop-filter: blur(5px);
+}
+
+.auth-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    color: #125bc3;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-picture {
+    font-size: 58px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.auth-tabs {
+    display: flex;
+    background: #dceeff;
+    border-radius: 35px;
+    padding: 5px;
+    margin-bottom: 25px;
+}
+
+.auth-tabs button {
+    flex: 1;
+    background: transparent;
+    color: #125bc3;
+    padding: 13px 10px;
+    font-weight: 800;
+    border-radius: 30px;
+    border: none;
+}
+
+.auth-tabs button.selected {
+    background: #125bc3;
+    color: white;
+}
+
+.auth-field {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.auth-field input {
+    width: 100%;
+    border: 1px solid #d4e2f5;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 8px;
+    font-size: 16px;
+    font-family: 'Manrope', sans-serif;
+    outline: none;
+}
+
+.auth-field input:focus {
+    border-color: #125bc3;
+}
+
+.auth-submit {
+    width: 100%;
+    background: #ffa9c1;
+    color: #174283;
+    padding: 17px;
+    font-size: 17px;
+    border-radius: 35px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.auth-close {
+    display: block;
+    margin: 15px auto 0;
+    background: transparent;
+    color: #125bc3;
+    font-size: 14px;
+}
+
+#auth-message {
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.auth-description {
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+</style>
+
+<dialog id="auth-window">
+
+    <div class="auth-picture">
+        🌷
+    </div>
+
+    <div class="auth-logo">
+        Настя, растолкуй!
+    </div>
+
+    <div class="auth-description">
+        Давай изучать обществознание вместе!
+    </div>
+
+    <div class="auth-tabs">
+
+        <button id="login-tab"
+                class="selected"
+                type="button"
+                onclick="changeAuthMode('login')">
+
+            Вход
+
+        </button>
+
+        <button id="register-tab"
+                type="button"
+                onclick="changeAuthMode('register')">
+
+            Регистрация
+
+        </button>
+
+    </div>
+
+    <form id="auth-form">
+
+        <label class="auth-field"
+               id="auth-name-block"
+               hidden>
+
+            Имя и фамилия
+
+            <input
+                type="text"
+                id="auth-name"
+                placeholder="Как тебя зовут?"
+                autocomplete="name"
+                maxlength="80">
+
+        </label>
+
+        <label class="auth-field">
+
+            Электронная почта
+
+            <input
+                type="email"
+                id="auth-email"
+                placeholder="example@mail.ru"
+                autocomplete="email"
+                required>
+
+        </label>
+
+        <label class="auth-field">
+
+            Пароль
+
+            <input
+                type="password"
+                id="auth-password"
+                placeholder="Минимум 8 символов"
+                minlength="8"
+                autocomplete="current-password"
+                required>
+
+        </label>
+
+        <label class="auth-field"
+               id="auth-repeat-block"
+               hidden>
+
+            Повтори пароль
+
+            <input
+                type="password"
+                id="auth-repeat"
+                placeholder="Повтори пароль"
+                autocomplete="new-password">
+
+        </label>
+
+        <button class="auth-submit"
+                id="auth-submit"
+                type="submit">
+
+            Войти
+
+        </button>
+
+    </form>
+
+    <div id="auth-message"
+         role="status">
+    </div>
+
+    <button class="auth-close"
+            onclick="closeAuth()">
+
+        Вернуться на главную
+
+    </button>
+
+</dialog>
+
+<script>
+
+const SUPABASE_URL = "ВСТАВИТЬ_URL_ПРОЕКТА";
+
+const SUPABASE_KEY = "ВСТАВИТЬ_PUBLISHABLE_KEY";
+
+let database = null;
+
+let authMode = "login";
+
+if (
+    SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_KEY.startsWith("ВСТАВИТЬ") &&
+    window.supabase
+) {
+
+    database = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+}
+
+const authWindow =
+    document.getElementById("auth-window");
+
+const authMessage =
+    document.getElementById("auth-message");
+
+function changeAuthMode(mode) {
+
+    authMode = mode;
+
+    const registration = mode === "register";
+
+    document.getElementById("auth-name-block")
+        .hidden = !registration;
+
+    document.getElementById("auth-repeat-block")
+        .hidden = !registration;
+
+    document.getElementById("auth-name")
+        .required = registration;
+
+    document.getElementById("auth-repeat")
+        .required = registration;
+
+    document.getElementById("auth-password")
+        .autocomplete = registration
+        ? "new-password"
+        : "current-password";
+
+    document.getElementById("login-tab")
+        .classList.toggle(
+            "selected",
+            !registration
+        );
+
+    document.getElementById("register-tab")
+        .classList.toggle(
+            "selected",
+            registration
+        );
+
+    document.getElementById("auth-submit")
+        .textContent = registration
+        ? "Зарегистрироваться"
+        : "Войти";
+
+    authMessage.textContent = "";
+
+}
+
+function closeAuth() {
+
+    authWindow.close();
+
+}
+
+function showAuthMessage(message, success = false) {
+
+    authMessage.style.color = success
+        ? "#168452"
+        : "#d13761";
+
+    authMessage.textContent = message;
+
+}
+
+async function openCabinet() {
+
+    if (database) {
+
+        const {
+            data: { user }
+        } = await database.auth.getUser();
+
+        if (user) {
+
+            await showRegisteredProfile(user);
+
+            return;
+
+        }
+
+    }
+
+    changeAuthMode("login");
+
+    authWindow.showModal();
+
+}
+
+document.getElementById("auth-form")
+    .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        if (!database) {
+
+            showAuthMessage(
+                "Сначала необходимо подключить Supabase."
+            );
+
+            return;
+
+        }
+
+        const name =
+            document.getElementById("auth-name")
+                .value.trim();
+
+        const email =
+            document.getElementById("auth-email")
+                .value.trim();
+
+        const password =
+            document.getElementById("auth-password")
+                .value;
+
+        const repeat =
+            document.getElementById("auth-repeat")
+                .value;
+
+        const submitButton =
+            document.getElementById("auth-submit");
+
+        submitButton.disabled = true;
+
+        try {
+
+            if (authMode === "register") {
+
+                if (!name) {
+
+                    showAuthMessage(
+                        "Укажи своё имя."
+                    );
+
+                    return;
+
+                }
+
+                if (password !== repeat) {
+
+                    showAuthMessage(
+                        "Пароли не совпадают."
+                    );
+
+                    return;
+
+                }
+
+                const {
+                    data: result,
+                    error
+                } = await database.auth.signUp({
+
+                    email: email,
+
+                    password: password,
+
+                    options: {
+
+                        data: {
+                            full_name: name
+                        },
+
+                        emailRedirectTo:
+                            location.origin +
+                            location.pathname
+
+                    }
+
+                });
+
+                if (error) {
+
+                    showAuthMessage(error.message);
+
+                    return;
+
+                }
+
+                if (result.session) {
+
+                    authWindow.close();
+
+                    await showRegisteredProfile(
+                        result.user
+                    );
+
+                } else {
+
+                    showAuthMessage(
+
+                        "Проверь электронную почту " +
+                        "и подтверди регистрацию.",
+
+                        true
+
+                    );
+
+                }
+
+            } else {
+
+                const {
+                    data: result,
+                    error
+                } = await database.auth
+                    .signInWithPassword({
+
+                        email: email,
+
+                        password: password
+
+                    });
+
+                if (error) {
+
+                    showAuthMessage(
+
+                        "Проверь почту, пароль " +
+                        "и подтверждение регистрации."
+
+                    );
+
+                    return;
+
+                }
+
+                authWindow.close();
+
+                await showRegisteredProfile(
+                    result.user
+                );
+
+            }
+
+        } catch (error) {
+
+            showAuthMessage(
+                "Ошибка подключения. Попробуй ещё раз."
+            );
+
+        } finally {
+
+            submitButton.disabled = false;
+
+        }
+
+    });
+
+async function showRegisteredProfile(user) {
+
+    const name =
+        user.user_metadata.full_name || "Ученик";
+
+    const profileDialog =
+        document.getElementById("registered-profile");
+
+    document.getElementById("registered-name")
+        .textContent = "Привет, " + name + "!";
+
+    document.getElementById("registered-email")
+        .textContent = user.email;
+
+    profileDialog.showModal();
+
+}
+
+async function logoutUser() {
+
+    if (database) {
+
+        const { error } =
+            await database.auth.signOut();
+
+        if (error) {
+
+            alert("Не удалось выйти из аккаунта.");
+
+            return;
+
+        }
+
+    }
+
+    document.getElementById("registered-profile")
+        .close();
+
+    document.getElementById("auth-form")
+        .reset();
+
+    location.reload();
+
+}
+
+</script>
+
+<dialog id="registered-profile">
+
+    <div class="auth-picture">
+        🎓
+    </div>
+
+    <h3 id="registered-name"></h3>
+
+    <p>Твоя электронная почта</p>
+
+    <p id="registered-email"></p>
+
+    <p>
+        Ты успешно вошёл в свой аккаунт!
+    </p>
+
+    <button class="auth-submit"
+            onclick="document.getElementById(
+                'registered-profile'
+            ).close()">
+
+        На главную
+
+    </button>
+
+    <button class="auth-close"
+            onclick="logoutUser()">
+
+        Выйти из аккаунта
+
+    </button>
+
+</dialog>
 </body>
 </html>
