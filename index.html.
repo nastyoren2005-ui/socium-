@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Социум — Обществознание</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --blue: #125bc3;
+            --pink: #ffa9c1;
+            --cream: #fffde8;
+            --sky: #c7e9ff;
+            --green: #63d5b8;
+            --yellow: #ffe56c;
+            --dark: #233858;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--sky);
+            font-family: 'Manrope', sans-serif;
+            color: var(--dark);
+            padding: 30px;
+        }
+
+        .website {
+            max-width: 1400px;
+            margin: auto;
+            background: var(--cream);
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 6%;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #40c7a5;
+        }
+
+        nav {
+            background: var(--blue);
+            padding: 15px 28px;
+            border-radius: 50px;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--yellow);
+        }
+
+        button {
+            font-family: 'Manrope', sans-serif;
+            cursor: pointer;
+            border: none;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+        }
+
+        .login {
+            background: transparent;
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            padding: 12px 22px;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+
+        .hero {
+            min-height: 540px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 75px 20px 110px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .label {
+            display: inline-block;
+            background: var(--yellow);
+            color: #234577;
+            font-weight: 800;
+            padding: 10px 24px;
+            border-radius: 30px;
+            transform: rotate(-4deg);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(32px, 5vw, 73px);
+            font-weight: 800;
+            color: var(--blue);
+            letter-spacing: -3px;
+            line-height: 1.12;
+            text-transform: uppercase;
+        }
+
+        .underline {
+            width: 75%;
+            height: 15px;
+            border-top: 7px solid #ff91b0;
+            border-radius: 50%;
+            margin: 10px auto;
+            transform: rotate(-2deg);
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 25px auto 32px;
+            max-width: 470px;
+        }
+
+        .main-button {
+            background: var(--pink);
+            color: #16418a;
+            padding: 18px 38px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .main-button:hover {
+            background: #ff8db1;
+        }
+
+        .character {
+            position: absolute;
+            width: 23%;
+            max-width: 290px;
+        }
+
+        .left {
+            left: 3%;
+            transform: rotate(-8deg);
+        }
+
+        .right {
+            right: 3%;
+            transform: rotate(9deg);
+        }
+
+        .star {
+            position: absolute;
+            font-size: 50px;
+        }
+
+        .star-one {
+            top: 10%;
+            left: 25%;
+            color: #ff895f;
+        }
+
+        .star-two {
+            top: 15%;
+            right: 25%;
+            color: #45c7ad;
+        }
+
+        .star-three {
+            bottom: 18%;
+            left: 28%;
+            color: var(--blue);
+        }
+
+        .wave {
+            display: block;
+            width: 100%;
+            margin-bottom: -2px;
+        }
+
+        .topics {
+            background: var(--pink);
+            padding: 45px 5% 100px;
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Unbounded', sans-serif;
+            color: var(--blue);
+            font-size: clamp(24px, 3vw, 40px);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1.5px;
+            margin-bottom: 45px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--cream);
+            padding: 12px 12px 25px;
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 6px 10px #77314e20;
+            color: var(--blue);
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .card:nth-child(1) {
+            transform: rotate(-5deg);
+        }
+
+        .card:nth-child(2) {
+            transform: rotate(4deg);
+        }
+
+        .card:nth-child(3) {
+            transform: rotate(-3deg);
+        }
+
+        .card:nth-child(4) {
+            transform: rotate(5deg);
+        }
+
+        .card:nth-child(5) {
+            transform: rotate(-4deg);
+        }
+
+        .card:hover {
+            transform: rotate(0deg) scale(1.07);
+            z-index: 5;
+        }
+
+        .paperclip {
+            position: absolute;
+            width: 15px;
+            height: 42px;
+            border: 3px solid var(--blue);
+            border-radius: 15px;
+            top: -17px;
+            right: 25px;
+            transform: rotate(15deg);
+        }
+
+        .picture {
+            height: 155px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 75px;
+            margin-bottom: 22px;
+        }
+
+        .color-one {
+            background: #a5dcff;
+        }
+
+        .color-two {
+            background: #a1ecd2;
+        }
+
+        .color-three {
+            background: #ffe889;
+        }
+
+        .color-four {
+            background: #cbbcff;
+        }
+
+        .color-five {
+            background: #ffbd92;
+        }
+
+        .about {
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .advantages {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .advantage {
+            padding: 35px 25px;
+            border-radius: 25px;
+        }
+
+        .advantage:nth-child(1) {
+            background: #d6f4ea;
+        }
+
+        .advantage:nth-child(2) {
+            background: #ffe2ed;
+        }
+
+        .advantage:nth-child(3) {
+            background: #d9eeff;
+        }
+
+        .advantage-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: var(--blue);
+            font-weight: 800;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .advantage p {
+            line-height: 1.6;
+        }
+
+        .practice {
+            text-align: center;
+            background: #bcebdc;
+            padding: 80px 8%;
+        }
+
+        .quiz {
+            max-width: 700px;
+            margin: auto;
+            background: var(--cream);
+            border-radius: 28px;
+            padding: 40px;
+        }
+
+        #question {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--blue);
+        }
+
+        .answer {
+            display: block;
+            width: 100%;
+            background: white;
+            border: 2px solid #d9e5f6;
+            color: var(--dark);
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .answer:hover {
+            background: #e4efff;
+        }
+
+        .correct {
+            background: #a7eac5 !important;
+            border-color: #44b878;
+        }
+
+        .wrong {
+            background: #ffcad6 !important;
+            border-color: #ed7893;
+        }
+
+        #result {
+            line-height: 1.6;
+            margin-top: 24px;
+            font-weight: 600;
+        }
+
+        #next {
+            margin-top: 20px;
+            background: var(--blue);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 40px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .lessons {
+            text-align: center;
+            padding: 90px 7%;
+        }
+
+        .lessons p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: var(--blue);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        footer .footer-logo {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        dialog {
+            background: var(--cream);
+            border: none;
+            border-radius: 25px;
+            padding: 35px;
+            margin: auto;
+            width: min(440px, 90%);
+            color: var(--dark);
+            text-align: center;
+        }
+
+        dialog::backdrop {
+            background: #12376b70;
+        }
+
+        dialog p {
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 1000px) {
+
+            nav {
+                display: none;
+            }
+
+            .cards {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 35px;
+            }
+
+            .character {
+                width: 20%;
+            }
+
+            .hero p {
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 0;
+            }
+
+            .website {
+                border-radius: 0;
+            }
+
+            header {
+                padding: 20px 5%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .login {
+                font-size: 12px;
+                padding: 10px 14px;
+            }
+
+            .hero {
+                padding: 50px 15px 230px;
+            }
+
+            h1 {
+                font-size: 8vw;
+                letter-spacing: -1px;
+            }
+
+            .character {
+                width: 42%;
+                bottom: 15px;
+            }
+
+            .star {
+                display: none;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px 16px;
+            }
+
+            .picture {
+                height: 120px;
+                font-size: 55px;
+            }
+
+            .card {
+                font-size: 13px;
+            }
+
+            .advantages {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz {
+                padding: 25px 18px;
+            }
+
+            #question {
+                font-size: 18px;
+            }
+
+            .about,
+            .practice,
+            .lessons {
+                padding: 60px 5%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="website">
+
+    <header>
+
+        <a href="#" class="logo">
+            <span>✳</span> Социум
+        </a>
+
+        <nav>
+            <a href="#about">О занятиях</a>
+            <a href="#topics">Темы</a>
+            <a href="#practice">Практика</a>
+            <a href="#lessons">Уроки</a>
+        </nav>
+
+        <button class="login" onclick="openCabinet()">
+            Личный кабинет
+        </button>
+
+    </header>
+
+    <section class="hero">
+
+        <div class="star star-one">✦</div>
+        <div class="star star-two">✦</div>
+        <div class="star star-three">✧</div>
+
+        <!-- Персонаж: планета -->
+
+        <svg class="character left"
+             viewBox="0 0 300 350">
+
+            <g stroke="#19335a"
+               stroke-width="4"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+
+                <path d="M120 190 Q115 250 60 275"
+                      fill="none"
+                      stroke-width="10"/>
+
+                <path d="M170 190 L190 285"
+                      fill="none"
+                      stroke-width="10"/>
+
+                <path d="M65 140 Q10 155 40 210"
+                      fill="none"
+                      stroke-width="10"/>
+
+                <path d="M220 140 Q270 145 263 85"
+                      fill="none"
+                      stroke-width="10"/>
+
+                <circle cx="140" cy="135"
+                        r="98" fill="#78ceff"/>
+
+                <path d="M47 105
+                         Q60 55 105 44
+                         L125 76
+                         L100 105
+                         L74 115
+                         L60 140Z"
+                      fill="#54d3a4"/>
+
+                <path d="M160 40
+                         Q220 55 237 120
+                         L195 128
+                         L170 95
+                         L185 75Z"
+                      fill="#54d3a4"/>
+
+                <path d="M50 170
+                         L90 160
+                         L130 195
+                         L120 230
+                         Q70 221 50 170Z"
+                      fill="#54d3a4"/>
+
+                <path d="M175 225
+                         L169 180
+                         L205 148
+                         L236 159
+                         Q225 200 175 225Z"
+                      fill="#54d3a4"/>
+
+                <ellipse cx="120" cy="115"
+                         rx="6" ry="15"
+                         fill="#19335a"/>
+
+                <ellipse cx="165" cy="115"
+                         rx="6" ry="15"
+                         fill="#19335a"/>
+
+                <path d="M110 150 Q140 198 176 145"
+                      fill="none"
+                      stroke-width="6"/>
+
+                <path d="M250 102
+                         Q220 67 244 68
+                         L252 79
+                         Q232 25 252 38
+                         L266 70
+                         Q270 22 285 36
+                         L278 82
+                         Q295 100 270 117Z"
+                      fill="white"/>
+
+                <circle cx="39" cy="210"
+                        r="17" fill="white"/>
+
+                <path d="M67 253
+                         L86 283
+                         Q42 294 24 246
+                         Q18 212 43 230Z"
+                      fill="#ff7c53"/>
+
+                <path d="M171 275
+                         L202 275
+                         Q248 251 260 285
+                         Q267 306 170 306Z"
+                      fill="#ff7c53"/>
+
+            </g>
+
+        </svg>
+
+        <div class="hero-content">
+
+            <div class="label">
+                Подготовка к ОГЭ и ЕГЭ
+            </div>
+
+            <h1>
+                Общество<br>
+                на пальцах
+            </h1>
+
+            <div class="underline"></div>
+
+            <p>
+                Разбираем сложные темы на примерах из жизни,
+                тренируемся и готовимся к экзаменам вместе.
+            </p>
+
+            <button class="main-button"
+                    onclick="goToPractice()">
+                Попробовать бесплатно ↗
+            </button>
+
+        </div>
+
+        <!-- Персонаж: учебник -->
+
+        <svg class="character right"
+             viewBox="0 0 300 350">
+
+            <g stroke="#19335a"
+               stroke-width="4"
+               stroke-linejoin="round"
+               stroke-linecap="round">
+
+                <path d="M110 200 Q100 255 65 285"
+                      fill="none"
+                      stroke-width="10"/>
+
+                <path d="M180 205 Q200 255 245 245"
+                      fill="none"
+                      stroke-width="10"/>
+
+                <path d="M60 130 Q10 165 35 215"
+                      fill="none"
+                      stroke-width="10"/>
+
+                <path d="M230 135 Q285 165 251 220"
+                      fill="none"
+                      stroke-width="10"/>
+
+                <rect x="64" y="55"
+                      width="175" height="190"
+                      rx="15" fill="#ff7758"/>
+
+                <rect x="55" y="43"
+                      width="175" height="190"
+                      rx="15" fill="white"/>
+
+                <rect x="46" y="30"
+                      width="175" height="190"
+                      rx="15" fill="#ff9db8"/>
+
+                <path d="M70 32 V219"
+                      fill="none"/>
+
+                <circle cx="116" cy="112"
+                        r="30" fill="#fffde8"/>
+
+                <circle cx="181" cy="112"
+                        r="30" fill="#fffde8"/>
+
+                <path d="M146 112 H151"
+                      stroke-width="6"/>
+
+                <ellipse cx="110" cy="112"
+                         rx="5" ry="14"
+                         fill="#19335a"/>
+
+                <ellipse cx="175" cy="112"
+                         rx="5" ry="14"
+                         fill="#19335a"/>
+
+                <path d="M120 158 Q145 196 175 158Z"
+                      fill="white"/>
+
+                <path d="M160 233 V265
+                         L175 250 L190 265 V233Z"
+                      fill="#ffe56c"/>
+
+                <circle cx="35" cy="215"
+                        r="17" fill="white"/>
+
+                <circle cx="250" cy="220"
+                        r="17" fill="white"/>
+
+                <path d="M73 265
+                         Q5 247 15 290
+                         L75 305 L92 280Z"
+                      fill="#3488e9"/>
+
+                <path d="M225 230
+                         L247 270
+                         Q300 210 266 200Z"
+                      fill="#3488e9"/>
+
+            </g>
+
+        </svg>
+
+    </section>
+
+    <svg class="wave"
+         viewBox="0 0 1440 100"
+         preserveAspectRatio="none">
+
+        <path fill="#ffa9c1"
+              d="M0 45
+                 Q180 -25 450 40
+                 T950 40
+                 T1440 30
+                 V100 H0Z"/>
+
+    </svg>
+
+    <section class="topics" id="topics">
+
+        <h2>Темы курса</h2>
+
+        <div class="cards">
+
+            <button class="card" onclick="startQuiz(0)">
+                <span class="paperclip"></span>
+
+                <div class="picture color-one">
+                    🌍
+                </div>
+
+                Человек и общество
+            </button>
+
+            <button class="card" onclick="startQuiz(1)">
+                <span class="paperclip"></span>
+
+                <div class="picture color-two">
+                    💰
+                </div>
+
+                Экономика
+            </button>
+
+            <button class="card" onclick="startQuiz(2)">
+                <span class="paperclip"></span>
+
+                <div class="picture color-three">
+                    💬
+                </div>
+
+                Социальная сфера
+            </button>
+
+            <button class="card" onclick="startQuiz(3)">
+                <span class="paperclip"></span>
+
+                <div class="picture color-four">
+                    🏛️
+                </div>
+
+                Политика
+            </button>
+
+            <button class="card" onclick="startQuiz(4)">
+                <span class="paperclip"></span>
+
+                <div class="picture color-five">
+                    ⚖️
+                </div>
+
+                Право
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="about" id="about">
+
+        <h2>Как проходят занятия?</h2>
+
+        <div class="advantages">
+
+            <div class="advantage">
+
+                <div class="advantage-icon">💡</div>
+
+                <h3>Понятная теория</h3>
+
+                <p>
+                    Разбираем определения простыми словами
+                    и находим примеры в повседневной жизни.
+                </p>
+
+            </div>
+
+            <div class="advantage">
+
+                <div class="advantage-icon">✏️</div>
+
+                <h3>Много практики</h3>
+
+                <p>
+                    Решаем задания ОГЭ и ЕГЭ,
+                    учимся аргументировать и писать
+                    развёрнутые ответы.
+                </p>
+
+            </div>
+
+            <div class="advantage">
+
+                <div class="advantage-icon">🎯</div>
+
+                <h3>Работа над ошибками</h3>
+
+                <p>
+                    Находим пробелы в знаниях,
+                    разбираем сложные задания
+                    и отслеживаем прогресс.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="practice" id="practice">
+
+        <h2>Проверь себя</h2>
+
+        <div class="quiz">
+
+            <div id="question"></div>
+
+            <div id="answers"></div>
+
+            <div id="result"></div>
+
+            <button id="next" onclick="nextQuestion()">
+                Следующий вопрос →
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="lessons" id="lessons">
+
+        <h2>Онлайн-занятия</h2>
+
+        <p>
+            Здесь будет твой виртуальный класс
+            с видеосвязью, интерактивной доской,
+            презентациями и домашними заданиями.
+        </p>
+
+        <button class="main-button" onclick="openCabinet()">
+            Войти в класс ↗
+        </button>
+
+    </section>
+
+    <footer>
+
+        <div class="footer-logo">
+            ✳ Социум
+        </div>
+
+        <p>
+            Обществознание простыми словами
+        </p>
+
+    </footer>
+
+</div>
+
+<dialog id="cabinet">
+
+    <h3>Личный кабинет</h3>
+
+    <p>
+        Для входа в личный кабинет необходимо
+        подключить серверную часть платформы.
+        Пока можно попробовать бесплатные тесты.
+    </p>
+
+    <button class="main-button"
+            onclick="closeCabinet()">
+        Понятно
+    </button>
+
+</dialog>
+
+<script>
+
+    const questions = [
+
+        {
+            question:
+                "Что относится к социальным потребностям человека?",
+
+            answers: [
+                "Сон",
+                "Общение",
+                "Питание",
+                "Отдых"
+            ],
+
+            correct: 1,
+
+            explanation:
+                "Общение связано с взаимодействием людей. " +
+                "Сон и питание относятся к биологическим потребностям."
+        },
+
+        {
+            question:
+                "Как называется устойчивый рост общего уровня цен?",
+
+            answers: [
+                "Инфляция",
+                "Конкуренция",
+                "Дефляция",
+                "Приватизация"
+            ],
+
+            correct: 0,
+
+            explanation:
+                "Инфляция приводит к снижению покупательной " +
+                "способности денег."
+        },
+
+        {
+            question:
+                "Что является примером малой социальной группы?",
+
+            answers: [
+                "Нация",
+                "Молодёжь",
+                "Семья",
+                "Население страны"
+            ],
+
+            correct: 2,
+
+            explanation:
+                "Члены малой социальной группы непосредственно " +
+                "взаимодействуют друг с другом."
+        },
+
+        {
+            question:
+                "Какой признак отличает государство от других организаций?",
+
+            answers: [
+                "Наличие общих интересов",
+                "Суверенитет",
+                "Добровольное членство",
+                "Наличие руководителя"
+            ],
+
+            correct: 1,
+
+            explanation:
+                "Суверенитет означает верховенство государственной " +
+                "власти внутри страны и её независимость " +
+                "во внешних отношениях."
+        },
+
+        {
+            question:
+                "Какой нормативный правовой акт обладает высшей " +
+                "юридической силой в Российской Федерации?",
+
+            answers: [
+                "Конституция РФ",
+                "Трудовой кодекс РФ",
+                "Указ Президента РФ",
+                "Федеральный закон"
+            ],
+
+            correct: 0,
+
+            explanation:
+                "Конституция Российской Федерации обладает " +
+                "высшей юридической силой."
+        }
+
+    ];
+
+    let currentQuestion = 0;
+    let answered = false;
+    let score = 0;
+    let completed = 0;
+
+    function showQuestion() {
+
+        answered = false;
+
+        const item = questions[currentQuestion];
+
+        document.getElementById("question").textContent =
+            item.question;
+
+        const answersBlock =
+            document.getElementById("answers");
+
+        answersBlock.innerHTML = "";
+
+        document.getElementById("result").textContent = "";
+
+        document.getElementById("next").style.display =
+            "none";
+
+        item.answers.forEach((answer, index) => {
+
+            const button = document.createElement("button");
+
+            button.className = "answer";
+            button.textContent = answer;
+
+            button.onclick = function() {
+                checkAnswer(index, button);
+            };
+
+            answersBlock.appendChild(button);
+
+        });
+
+    }
+
+    function checkAnswer(index, button) {
+
+        if (answered) return;
+
+        answered = true;
+
+        completed++;
+
+        const item = questions[currentQuestion];
+
+        const buttons =
+            document.querySelectorAll(".answer");
+
+        const result =
+            document.getElementById("result");
+
+        buttons.forEach(btn => {
+            btn.disabled = true;
+        });
+
+        if (index === item.correct) {
+
+            score++;
+
+            button.classList.add("correct");
+
+            result.textContent =
+                "Верно! " + item.explanation;
+
+        } else {
+
+            button.classList.add("wrong");
+
+            buttons[item.correct].classList.add("correct");
+
+            result.textContent =
+                "Правильный ответ — " +
+                item.answers[item.correct] +
+                ". " +
+                item.explanation;
+
+        }
+
+        const nextButton =
+            document.getElementById("next");
+
+        nextButton.style.display = "inline-block";
+
+        nextButton.textContent =
+            completed === questions.length
+                ? "Узнать результат"
+                : "Следующий вопрос →";
+
+    }
+
+    function nextQuestion() {
+
+        if (completed === questions.length) {
+
+            document.getElementById("question").textContent =
+                "Твой результат";
+
+            document.getElementById("answers").innerHTML =
+                "";
+
+            document.getElementById("result").textContent =
+                score + " из " + questions.length +
+                " правильных ответов!";
+
+            const nextButton =
+                document.getElementById("next");
+
+            nextButton.textContent = "Пройти ещё раз";
+
+            nextButton.onclick = function() {
+                startQuiz(0);
+            };
+
+            return;
+
+        }
+
+        currentQuestion =
+            (currentQuestion + 1) % questions.length;
+
+        showQuestion();
+
+    }
+
+    function startQuiz(index) {
+
+        currentQuestion = index;
+
+        score = 0;
+        completed = 0;
+
+        document.getElementById("next").onclick =
+            nextQuestion;
+
+        showQuestion();
+
+        goToPractice();
+
+    }
+
+    function goToPractice() {
+
+        document.getElementById("practice")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+    function openCabinet() {
+
+        document.getElementById("cabinet")
+            .showModal();
+
+    }
+
+    function closeCabinet() {
+
+        document.getElementById("cabinet")
+            .close();
+
+    }
+
+    showQuestion();
+
+</script>
+
+</body>
+</html>
